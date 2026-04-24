@@ -1,0 +1,1304 @@
+{
+  "meta": {
+    "badge": "\ud83d\ude80 Flow Playground",
+    "heading": "Ready to build your first flow?",
+    "headingHighlight": "first flow?",
+    "cta": {
+      "heading": "Want the Full Training?",
+      "body": "Join our deep-dive program for comprehensive, department-specific automation mastery.",
+      "label": "Join Deep Dive",
+      "href": "/learnhub-agent/n8n/modules"
+    }
+  },
+  "tabs": [
+    {
+      "id": "design_patterns",
+      "label": "Design Patterns",
+      "description": "Explore these proven design patterns to jumpstart your automation journey. Copy the prompts to use as a starting point in your own n8n instance."
+    },
+    {
+      "id": "ai_workflows",
+      "label": "AI Workflows",
+      "description": "Ready-to-use AI workflows across typical business domains like meetings, support, and proposals."
+    },
+    {
+      "id": "practice_scenarios",
+      "label": "Practice Scenarios",
+      "description": "Practice scenarios tailored to different departments to build your n8n intuition."
+    },
+    {
+      "id": "prompt_library",
+      "label": "Prompt Library",
+      "description": "A raw collection of effective prompts for n8n AI interactions. Choose one and test it in your node."
+    }
+  ],
+  "prompt_library": [
+    "Design an n8n workflow that receives raw requests, extracts key details, enriches them with AI, and routes them based on urgency and owner.",
+    "Create an n8n workflow with a human approval step after AI recommendation and before any outbound action or record update.",
+    "Plan a scheduled n8n workflow that gathers signals from multiple systems and sends a daily leadership brief with risks and actions.",
+    "Build an AI-infused support triage workflow in n8n with severity classification, branching, escalation, and a fallback path when confidence is low."
+  ],
+  "ai_workflows": [
+    {
+      "title": "Email Auto-Summary Workflow",
+      "concept": "Automatically summarize long emails or threads so you can quickly understand key points without reading everything.",
+      "steps": [
+        "Trigger when a new email arrives",
+        "Extract email content",
+        "Summarize using AI",
+        "Send summary to user"
+      ],
+      "how_it_works": "New email → extract content → summarize → deliver summary",
+      "n8n_nodes": [
+        "Email",
+        "OpenAI",
+        "Set",
+        "Email or Slack"
+      ],
+      "prompt": "Design an n8n workflow that reads incoming emails, summarizes the key points using AI, and sends a short summary to the user. Consider how to handle long threads and irrelevant emails."
+    },
+    {
+      "title": "Meeting Notes to Summary Workflow",
+      "concept": "Convert raw meeting notes or transcripts into a clean summary with key takeaways.",
+      "steps": [
+        "Upload or receive meeting notes",
+        "Process text with AI",
+        "Extract key points",
+        "Share summary"
+      ],
+      "how_it_works": "Input notes → analyze → extract summary → share output",
+      "n8n_nodes": [
+        "Webhook",
+        "OpenAI",
+        "Function",
+        "Email or Docs"
+      ],
+      "prompt": "Design an n8n workflow that takes meeting notes or transcripts and generates a clear summary with key takeaways. Think about how input is received and how the summary should be delivered."
+    },
+    {
+      "title": "Smart Task Creation from Messages",
+      "concept": "Turn messages or emails into structured tasks automatically so nothing important is missed.",
+      "steps": [
+        "Capture message or email",
+        "Extract tasks using AI",
+        "Structure task details",
+        "Create task in system"
+      ],
+      "how_it_works": "Capture message → extract tasks → structure → create tasks",
+      "n8n_nodes": [
+        "Webhook or Email",
+        "OpenAI",
+        "Function",
+        "Task Tool"
+      ],
+      "prompt": "Design an n8n workflow that converts messages or emails into actionable tasks. Identify how tasks are detected and how they should be structured before being added to a task system."
+    },
+    {
+      "title": "AI-Assisted Meeting to Execution Workflow",
+      "concept": "Turn meeting discussions into actionable outcomes by extracting decisions, assigning tasks, and ensuring follow-ups automatically.",
+      "steps": [
+        "Receive meeting transcript",
+        "Extract decisions and actions",
+        "Assign tasks",
+        "Send recap"
+      ],
+      "how_it_works": "Input transcript → extract actions → assign tasks → notify team",
+      "n8n_nodes": [
+        "Webhook",
+        "OpenAI",
+        "Function",
+        "Task Tool",
+        "Slack or Email"
+      ],
+      "prompt": "Design an n8n workflow that takes a meeting transcript, extracts decisions and action items, assigns tasks, and sends a recap. Consider how to handle unclear ownership."
+    },
+    {
+      "title": "Smart Content Rewriter",
+      "concept": "Rewrite or improve content such as emails, posts, or documents automatically to make them clearer or more professional.",
+      "steps": [
+        "Capture input content",
+        "Send to AI for rewriting",
+        "Return improved version"
+      ],
+      "how_it_works": "Input content → AI rewrite → output improved version",
+      "n8n_nodes": [
+        "Webhook",
+        "OpenAI",
+        "Set"
+      ],
+      "prompt": "Design an n8n workflow that takes user-written content and rewrites it for clarity or tone using AI. Think about how users provide input and how results are returned."
+    },
+    {
+      "title": "Support Triage and Response Workflow",
+      "concept": "Automatically understand incoming support requests, prioritize them, and generate initial responses to save time.",
+      "steps": [
+        "Receive support request",
+        "Classify using AI",
+        "Route based on priority",
+        "Draft response"
+      ],
+      "how_it_works": "Capture request → classify → route → generate response",
+      "n8n_nodes": [
+        "Webhook or Email",
+        "OpenAI",
+        "IF",
+        "Slack or Email"
+      ],
+      "prompt": "Design an n8n workflow that classifies support requests by urgency, routes them appropriately, and drafts a response. Think about how to separate high-priority cases."
+    },
+    {
+      "title": "Document Data Extractor",
+      "concept": "Extract structured information from documents like invoices, resumes, or forms using AI.",
+      "steps": [
+        "Upload document",
+        "Extract text",
+        "Parse with AI",
+        "Store structured data"
+      ],
+      "how_it_works": "Receive document → extract text → structure data → store output",
+      "n8n_nodes": [
+        "Webhook",
+        "OpenAI",
+        "Function",
+        "Database or Sheets"
+      ],
+      "prompt": "Design an n8n workflow that extracts structured data from documents. Identify how documents are received and how key fields should be extracted and stored."
+    },
+    {
+      "title": "Proposal and Document Drafting Workflow",
+      "concept": "Generate first drafts of proposals or documents by combining structured data with AI-generated content.",
+      "steps": [
+        "Trigger on request",
+        "Fetch relevant data",
+        "Generate draft with AI",
+        "Send for review"
+      ],
+      "how_it_works": "Trigger → gather context → generate draft → send for review",
+      "n8n_nodes": [
+        "Webhook or Trigger",
+        "HTTP Request",
+        "OpenAI",
+        "Email or Docs"
+      ],
+      "prompt": "Design an n8n workflow that gathers context from different sources and generates a draft document using AI. Think about how the draft should be reviewed before final use."
+    },
+    {
+      "title": "AI-Powered Insights Generator",
+      "concept": "Turn raw data into simple insights or summaries so non-technical users can understand trends easily.",
+      "steps": [
+        "Fetch data",
+        "Analyze with AI",
+        "Generate insights",
+        "Share output"
+      ],
+      "how_it_works": "Collect data → analyze → generate insights → deliver output",
+      "n8n_nodes": [
+        "Cron",
+        "HTTP Request or Sheets",
+        "OpenAI",
+        "Email or Slack"
+      ],
+      "prompt": "Design an n8n workflow that converts raw data into easy-to-understand insights using AI. Think about what data is needed and how results should be presented."
+    },
+    {
+      "title": "End-to-End AI Assistant Workflow",
+      "concept": "Create a general-purpose assistant that can take inputs (questions, tasks, or data), process them, and trigger actions or responses automatically.",
+      "steps": [
+        "Receive user input",
+        "Understand intent using AI",
+        "Trigger appropriate action",
+        "Return response"
+      ],
+      "how_it_works": "Input received → interpret intent → execute action → return result",
+      "n8n_nodes": [
+        "Webhook",
+        "OpenAI",
+        "IF or Switch",
+        "Multiple Integrations"
+      ],
+      "prompt": "Design an n8n workflow that acts as a general AI assistant. It should take user input, determine intent, and trigger the appropriate action or response. Think about how different types of requests should be handled."
+    }
+  ],
+  "practice_scenarios": {
+    "Marketing": [
+      {
+        "title": "Lead Capture & Normalization",
+        "concept": "In most real-world setups, leads come from multiple sources like website forms, ads, or landing pages, and the data is rarely clean or consistent. Names may be poorly formatted, emails may be personal instead of business, and key attributes like source or company might be missing. This workflow focuses on making incoming lead data usable. It standardizes and lightly enriches the data so that when it reaches your CRM or database, it is clean, structured, and ready for downstream processes like routing, scoring, or outreach. The goal is not just to store leads, but to improve their quality at the point of entry.",
+        "steps": [
+          "Receive incoming lead data",
+          "Clean and normalize key fields",
+          "Validate required information",
+          "Enrich or classify the lead",
+          "Store or update in destination system"
+        ],
+        "how_it_works": "Incoming lead triggers workflow → basic cleaning and validation → optional enrichment or classification → final data stored in CRM or database → optional notification",
+        "n8n_nodes": [
+          "Webhook",
+          "Set",
+          "IF",
+          "HTTP Request",
+          "CRM or Database",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow for handling incoming lead data from a form or external source. The workflow should start with capturing the lead, then clean and normalize important fields like name and email. Think about how you would validate required fields and handle missing or incorrect data. Consider whether you want to enrich the lead (e.g., using the email domain) or classify it (such as B2B vs B2C). Decide where the final data should be stored (CRM or database) and whether existing records should be updated or new ones created. Also determine if any notifications should be sent after processing. Clearly outline the trigger, data transformations, decision points, and final actions."
+      },
+      {
+        "title": "Customer Segmentation Engine",
+        "concept": "As your user base grows, treating all customers the same quickly becomes ineffective. Different users behave differently—some are highly engaged, some are inactive, and others may be high-value buyers. This workflow focuses on organizing users into meaningful groups based on behavior, attributes, or activity. By segmenting users dynamically, you can drive more relevant communication, better targeting, and improved campaign performance without manually sorting data.",
+        "steps": [
+          "Fetch user data",
+          "Apply segmentation rules",
+          "Assign segments or tags",
+          "Store or update segments"
+        ],
+        "how_it_works": "Fetch user data → apply rules or conditions → assign segments → update system for targeting",
+        "n8n_nodes": [
+          "Cron",
+          "CRM or Database",
+          "Function / IF",
+          "Email or Marketing Tool"
+        ],
+        "prompt": "Design an n8n workflow to segment users based on their attributes or behavior. Start by identifying where user data is stored and how it can be accessed. Define the rules that determine each segment (e.g., activity level, purchase behavior). Think about how segments should be assigned and stored, and whether they should trigger any campaigns or updates. Clearly outline the trigger, segmentation logic, and where the updated data will be used."
+      },
+      {
+        "title": "Email Drip Automation",
+        "concept": "Not every user converts immediately, and consistent communication is often required to guide them through the journey. This workflow automates a sequence of emails triggered by user actions or timelines, ensuring timely and relevant engagement. Instead of manually sending follow-ups, the system nurtures users automatically based on their behavior, helping move them from awareness to conversion.",
+        "steps": [
+          "Trigger workflow on user action",
+          "Send scheduled email sequence",
+          "Track engagement",
+          "Adjust flow based on behavior"
+        ],
+        "how_it_works": "Trigger event → send email sequence over time → track engagement → adjust or stop flow",
+        "n8n_nodes": [
+          "Webhook or Trigger",
+          "Wait",
+          "Email",
+          "IF"
+        ],
+        "prompt": "Design an n8n workflow for an automated email drip campaign. Define what event should trigger the sequence (e.g., signup or download). Plan the sequence and timing of emails, and consider how user behavior (opens, clicks, inactivity) should influence the flow. Decide when to continue, pause, or stop the sequence. Clearly outline the trigger, timing logic, and decision points."
+      },
+      {
+        "title": "Content Scheduler",
+        "concept": "Consistent content publishing across platforms is important but often repetitive and manual. This workflow automates the scheduling and publishing of content from a central source, ensuring that posts go out on time without requiring constant oversight. It helps maintain consistency, reduce manual effort, and streamline multi-channel content distribution.",
+        "steps": [
+          "Fetch scheduled content",
+          "Prepare content format",
+          "Publish to platform",
+          "Log or track publishing"
+        ],
+        "how_it_works": "Fetch content from source → format for platform → publish on schedule → optionally log activity",
+        "n8n_nodes": [
+          "Cron",
+          "Google Sheets or Notion",
+          "HTTP Request",
+          "Social/Publishing Tool"
+        ],
+        "prompt": "Design an n8n workflow to automate content publishing. Identify where your content calendar is stored and how to fetch scheduled items. Think about how content needs to be formatted for different platforms and how publishing should be triggered. Decide how to handle failures or missed posts. Clearly define the scheduling, transformation, and publishing steps."
+      },
+      {
+        "title": "Social Monitoring",
+        "concept": "Conversations about your brand or industry happen continuously across platforms, and manually tracking them is inefficient. This workflow monitors relevant mentions, keywords, or feeds, and helps identify important signals such as customer feedback, complaints, or trends. It ensures that key insights are surfaced quickly so teams can respond or act in time.",
+        "steps": [
+          "Fetch mentions or data",
+          "Analyze content",
+          "Filter important signals",
+          "Send alerts or store results"
+        ],
+        "how_it_works": "Fetch data from sources → analyze or classify → filter relevant items → notify or log",
+        "n8n_nodes": [
+          "Cron",
+          "HTTP Request or API",
+          "OpenAI or Function",
+          "IF",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow to monitor social or external data sources for mentions or keywords. Identify where the data will come from and how often it should be checked. Think about how to determine relevance or sentiment, and what conditions should trigger an alert. Define how results should be delivered or stored."
+      },
+      {
+        "title": "Campaign Reporting",
+        "concept": "Marketing data is often spread across multiple tools, making it difficult to get a clear view of performance. This workflow brings together key metrics, processes them into meaningful insights, and delivers reports automatically. It reduces manual reporting effort and ensures stakeholders always have up-to-date visibility into campaign performance.",
+        "steps": [
+          "Fetch campaign data",
+          "Calculate key metrics",
+          "Format report",
+          "Deliver report"
+        ],
+        "how_it_works": "Collect data → calculate KPIs → format output → send report",
+        "n8n_nodes": [
+          "Cron",
+          "HTTP Request",
+          "Function",
+          "Google Sheets or Email"
+        ],
+        "prompt": "Design an n8n workflow to automate campaign reporting. Identify the data sources and how to retrieve performance metrics. Define which KPIs need to be calculated and how they should be presented. Decide how often reports should be generated and where they should be delivered."
+      },
+      {
+        "title": "Journey Orchestration",
+        "concept": "Customers interact with your business across multiple touchpoints, and managing this journey manually leads to inconsistencies. This workflow ensures that user actions trigger the right responses at the right time, creating a smooth and coordinated experience. It connects different steps of the user lifecycle into a unified flow.",
+        "steps": [
+          "Track user events",
+          "Evaluate current stage",
+          "Trigger appropriate action",
+          "Update user status"
+        ],
+        "how_it_works": "Capture event → evaluate user state → trigger next action → update lifecycle stage",
+        "n8n_nodes": [
+          "Webhook",
+          "IF or Switch",
+          "Wait",
+          "CRM or Messaging Tool"
+        ],
+        "prompt": "Design an n8n workflow to manage customer journeys across multiple steps. Define what events should trigger the workflow and how user stages are determined. Think about what actions should follow each stage and how transitions should be handled. Clearly outline the event tracking, decision logic, and resulting actions."
+      },
+      {
+        "title": "A/B Testing Engine",
+        "concept": "Optimizing campaigns requires experimentation, but manually managing tests can be inefficient. This workflow automates the process of splitting audiences, delivering variations, and evaluating results. It helps identify what works best while reducing manual tracking and analysis.",
+        "steps": [
+          "Split audience",
+          "Send variations",
+          "Track performance",
+          "Select best variant"
+        ],
+        "how_it_works": "Divide audience → deliver variants → measure results → determine winner",
+        "n8n_nodes": [
+          "Function",
+          "IF or Switch",
+          "HTTP Request or Email",
+          "Google Sheets"
+        ],
+        "prompt": "Design an n8n workflow for running A/B tests. Define how the audience will be split and how variations will be delivered. Think about what metrics determine success and how results will be collected. Decide how the winning variation should be identified and used going forward."
+      },
+      {
+        "title": "Lead Nurturing Flow",
+        "concept": "Many leads are not ready to convert immediately, and consistent engagement is required to move them forward. This workflow ensures leads receive relevant communication over time, based on their behavior and stage. It helps maintain engagement and increases the likelihood of conversion without manual follow-up.",
+        "steps": [
+          "Trigger nurturing sequence",
+          "Send content over time",
+          "Track engagement",
+          "Update lead status"
+        ],
+        "how_it_works": "Trigger sequence → send content → monitor engagement → update lead stage",
+        "n8n_nodes": [
+          "Webhook or Trigger",
+          "Wait",
+          "Email",
+          "IF",
+          "CRM"
+        ],
+        "prompt": "Design an n8n workflow for nurturing leads over time. Define what triggers the nurturing sequence and what content should be sent at each stage. Consider how engagement should be tracked and how it affects the flow. Decide how and when the lead status should be updated."
+      },
+      {
+        "title": "Marketing Data Sync",
+        "concept": "Marketing tools often operate in silos, leading to inconsistent or outdated data across systems. This workflow ensures that data is synchronized between platforms, maintaining a single, reliable source of truth. It reduces manual updates and prevents discrepancies that can impact campaigns and reporting.",
+        "steps": [
+          "Fetch data from source",
+          "Transform or map fields",
+          "Update destination system",
+          "Handle conflicts or duplicates"
+        ],
+        "how_it_works": "Pull data → transform format → push to other system → resolve conflicts if needed",
+        "n8n_nodes": [
+          "Cron",
+          "HTTP Request",
+          "Function",
+          "Merge",
+          "CRM or Database"
+        ],
+        "prompt": "Design an n8n workflow to synchronize data between two systems. Identify the source and destination systems and how data can be accessed. Think about how fields need to be mapped and transformed. Consider how to handle duplicates or conflicts, and how often the sync should run."
+      }
+    ],
+    "Sales": [
+      {
+        "title": "Lead Routing",
+        "concept": "When leads start coming in from multiple sources, assigning them manually becomes slow and inconsistent. Different leads may need to go to different sales reps based on criteria like region, deal size, product interest, or availability. This workflow ensures that incoming leads are evaluated and routed automatically to the right person or team, reducing response time and improving conversion chances.",
+        "steps": [
+          "Capture incoming lead",
+          "Evaluate routing criteria",
+          "Assign to appropriate owner",
+          "Notify relevant party"
+        ],
+        "how_it_works": "New lead enters → evaluate rules → assign owner → update system and notify",
+        "n8n_nodes": [
+          "Webhook",
+          "IF or Switch",
+          "CRM",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow to automatically route incoming leads to the correct sales reps. Identify where leads are coming from and how they can be captured. Define the criteria used for routing (e.g., region, deal size, or source). Think about how assignments should be handled and where they should be stored. Also consider how and when notifications should be sent to the assigned rep."
+      },
+      {
+        "title": "Lead Scoring",
+        "concept": "Not all leads are equally valuable, and prioritizing them manually is inefficient. This workflow evaluates leads based on defined criteria such as engagement, profile data, or behavior, and assigns a score to indicate their quality. It helps sales teams focus on the most promising opportunities while ensuring lower-priority leads are still tracked appropriately.",
+        "steps": [
+          "Collect lead data",
+          "Apply scoring rules",
+          "Assign score",
+          "Update lead priority"
+        ],
+        "how_it_works": "Gather lead data → apply scoring logic → assign value → update system",
+        "n8n_nodes": [
+          "CRM or Database",
+          "Function",
+          "IF",
+          "Cron (optional)"
+        ],
+        "prompt": "Design an n8n workflow to score and prioritize leads. Identify what data is available for each lead and how it can be accessed. Define the criteria that contribute to the score (e.g., activity, demographics, interactions). Decide how scores should be calculated and stored, and how they should influence prioritization or downstream actions."
+      },
+      {
+        "title": "Follow-up Automation",
+        "concept": "Leads often go cold simply because timely follow-ups don’t happen. This workflow ensures that leads or prospects receive follow-up communication automatically when there is inactivity or no response. It helps maintain engagement without requiring manual tracking, ensuring no opportunity is missed due to delays.",
+        "steps": [
+          "Track activity or inactivity",
+          "Trigger follow-up condition",
+          "Send communication",
+          "Update status"
+        ],
+        "how_it_works": "Monitor activity → detect inactivity → trigger follow-up → update record",
+        "n8n_nodes": [
+          "Wait",
+          "IF",
+          "Email",
+          "CRM"
+        ],
+        "prompt": "Design an n8n workflow to automate follow-ups for leads or deals. Define what inactivity means in your process and how it can be detected. Decide when a follow-up should be triggered and what message should be sent. Consider how responses or further activity should affect the workflow."
+      },
+      {
+        "title": "Meeting Scheduler",
+        "concept": "Scheduling meetings manually often involves back-and-forth communication and delays. This workflow simplifies the process by checking availability and confirming meetings automatically. It ensures a smoother experience for both sales teams and prospects while reducing coordination overhead.",
+        "steps": [
+          "Receive scheduling request",
+          "Check availability",
+          "Confirm meeting",
+          "Notify participants"
+        ],
+        "how_it_works": "Request received → check calendar → confirm slot → send confirmation",
+        "n8n_nodes": [
+          "Webhook",
+          "Calendar",
+          "IF",
+          "Email"
+        ],
+        "prompt": "Design an n8n workflow to automate meeting scheduling. Identify how meeting requests are received and how calendar availability can be accessed. Think about how conflicts should be handled and how confirmations should be sent. Define the steps needed to ensure a smooth scheduling experience."
+      },
+      {
+        "title": "Pipeline Tracker",
+        "concept": "Sales pipelines are constantly changing, and keeping track of deal progress manually can lead to missed updates or inconsistencies. This workflow monitors deal stages and ensures that updates, actions, or notifications happen automatically as deals move through the pipeline.",
+        "steps": [
+          "Track deal changes",
+          "Evaluate stage updates",
+          "Trigger actions",
+          "Update records"
+        ],
+        "how_it_works": "Monitor pipeline → detect changes → trigger actions → update system",
+        "n8n_nodes": [
+          "CRM Trigger",
+          "IF",
+          "Function",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow to track and respond to changes in the sales pipeline. Identify how deal updates can be monitored and what actions should be triggered at each stage. Think about how to handle stage transitions and how updates should be communicated or stored."
+      },
+      {
+        "title": "Proposal Generator",
+        "concept": "Creating proposals manually can be time-consuming and inconsistent, especially when information is spread across multiple systems. This workflow gathers relevant deal data and generates a structured proposal draft automatically, helping sales teams respond faster and maintain consistency.",
+        "steps": [
+          "Trigger on proposal stage",
+          "Fetch deal information",
+          "Generate proposal content",
+          "Send or store output"
+        ],
+        "how_it_works": "Detect trigger → gather data → generate content → deliver output",
+        "n8n_nodes": [
+          "CRM Trigger",
+          "Function or OpenAI",
+          "Docs or PDF Tool",
+          "Email"
+        ],
+        "prompt": "Design an n8n workflow to generate proposals automatically. Define what triggers proposal creation and where deal data is stored. Think about how the proposal content should be generated and formatted. Decide how the final output should be delivered or stored."
+      },
+      {
+        "title": "Activity Logger",
+        "concept": "Sales activities like calls, emails, and meetings are often scattered across tools, making it difficult to maintain a complete record. This workflow captures and logs these activities automatically into a central system, ensuring better visibility and tracking.",
+        "steps": [
+          "Capture activity data",
+          "Format activity details",
+          "Store in system"
+        ],
+        "how_it_works": "Capture activity → format data → log into system",
+        "n8n_nodes": [
+          "Webhook",
+          "Function",
+          "CRM or Database"
+        ],
+        "prompt": "Design an n8n workflow to log sales activities automatically. Identify where activity data originates and how it can be captured. Think about how the data should be structured and where it should be stored. Ensure the workflow maintains a consistent and complete activity history."
+      },
+      {
+        "title": "Deal Alerts",
+        "concept": "Important deal changes or risks can go unnoticed without timely alerts. This workflow monitors key conditions such as inactivity, stage changes, or deal risks, and notifies the relevant team so they can take action quickly.",
+        "steps": [
+          "Monitor deal conditions",
+          "Detect important changes",
+          "Trigger alert",
+          "Notify stakeholders"
+        ],
+        "how_it_works": "Track deals → detect condition → trigger alert → notify team",
+        "n8n_nodes": [
+          "CRM Trigger",
+          "IF",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow to send alerts for important deal changes. Identify what conditions should trigger alerts (e.g., inactivity or stage changes). Think about how these conditions can be monitored and how alerts should be delivered. Define the logic and notification flow."
+      },
+      {
+        "title": "Sales Forecasting",
+        "concept": "Forecasting revenue manually can be inconsistent and time-consuming. This workflow aggregates pipeline data and applies simple logic or models to estimate future revenue, helping teams make better decisions with up-to-date projections.",
+        "steps": [
+          "Collect deal data",
+          "Aggregate values",
+          "Apply forecasting logic",
+          "Generate output"
+        ],
+        "how_it_works": "Fetch data → aggregate → apply logic → produce forecast",
+        "n8n_nodes": [
+          "Cron",
+          "CRM",
+          "Function",
+          "Google Sheets or Email"
+        ],
+        "prompt": "Design an n8n workflow to generate sales forecasts. Identify where deal data is stored and how it can be accessed. Define how forecasts should be calculated and what assumptions are used. Decide how results should be presented and shared."
+      },
+      {
+        "title": "Onboarding Handoff",
+        "concept": "Once a deal is closed, transitioning the customer to onboarding or customer success teams is critical. This workflow ensures that all necessary information is passed along automatically, reducing delays and ensuring a smooth customer experience.",
+        "steps": [
+          "Detect deal closure",
+          "Collect relevant data",
+          "Trigger handoff",
+          "Notify next team"
+        ],
+        "how_it_works": "Detect closed deal → gather data → trigger handoff → notify team",
+        "n8n_nodes": [
+          "CRM Trigger",
+          "Function",
+          "Slack or Email",
+          "Project Tool"
+        ],
+        "prompt": "Design an n8n workflow to handle onboarding handoff after a deal is closed. Identify what event signals deal closure and what information needs to be transferred. Think about how the next team should be notified and what actions should be triggered to start onboarding."
+      }
+    ],
+    "HR": [
+      {
+        "title": "Candidate Screening",
+        "concept": "Recruitment often involves reviewing a large number of applications, many of which may not meet basic requirements. Manually filtering candidates is time-consuming and inconsistent. This workflow helps streamline the initial screening process by automatically evaluating applications based on predefined criteria such as skills, experience, or keywords, allowing recruiters to focus only on the most relevant candidates.",
+        "steps": [
+          "Capture application data",
+          "Extract relevant details",
+          "Apply screening criteria",
+          "Shortlist candidates"
+        ],
+        "how_it_works": "Capture application → analyze details → apply criteria → shortlist or filter",
+        "n8n_nodes": [
+          "Webhook or Form",
+          "Function or OpenAI",
+          "IF",
+          "Database or Sheets"
+        ],
+        "prompt": "Design an n8n workflow to screen incoming job applications. Identify where applications are received and how to extract key information such as skills or experience. Define the criteria used to filter candidates and how shortlisting should be handled. Consider how results should be stored or reviewed."
+      },
+      {
+        "title": "Interview Scheduling",
+        "concept": "Coordinating interviews manually often leads to delays and back-and-forth communication between candidates and interviewers. This workflow simplifies scheduling by automatically checking availability and confirming time slots, ensuring a smoother and faster coordination process.",
+        "steps": [
+          "Receive scheduling request",
+          "Check availability",
+          "Confirm slot",
+          "Notify participants"
+        ],
+        "how_it_works": "Request received → check calendars → confirm slot → send notifications",
+        "n8n_nodes": [
+          "Webhook",
+          "Calendar",
+          "IF",
+          "Email"
+        ],
+        "prompt": "Design an n8n workflow to automate interview scheduling. Identify how requests are received and how calendar availability can be accessed. Think about how conflicts should be handled and how confirmations should be sent to both candidates and interviewers."
+      },
+      {
+        "title": "Candidate Updates",
+        "concept": "Candidates expect timely updates throughout the hiring process, but manual communication can be inconsistent. This workflow ensures that candidates are automatically informed about their application status, improving their experience and reducing manual effort for HR teams.",
+        "steps": [
+          "Detect status change",
+          "Prepare message",
+          "Send update"
+        ],
+        "how_it_works": "Trigger on status change → generate message → send notification",
+        "n8n_nodes": [
+          "Trigger or Webhook",
+          "Email or SMS",
+          "IF"
+        ],
+        "prompt": "Design an n8n workflow to send updates to candidates during the hiring process. Identify what events should trigger communication (e.g., status changes). Think about how messages should be structured and which channels should be used."
+      },
+      {
+        "title": "Onboarding Workflow",
+        "concept": "Onboarding new employees involves multiple steps across different teams, and manual coordination can lead to delays or missed tasks. This workflow ensures that once a new hire is confirmed, all necessary actions—such as task assignment, access provisioning, and communication—are triggered automatically.",
+        "steps": [
+          "Trigger on new hire",
+          "Assign onboarding tasks",
+          "Provision resources",
+          "Notify stakeholders"
+        ],
+        "how_it_works": "New hire detected → assign tasks → trigger setup actions → notify relevant teams",
+        "n8n_nodes": [
+          "Webhook or Trigger",
+          "Asana or Task Tool",
+          "Slack or Email",
+          "Drive or Internal Tools"
+        ],
+        "prompt": "Design an n8n workflow for employee onboarding. Identify what event signals a new hire and what tasks need to be completed. Think about how responsibilities should be assigned and how different teams should be notified."
+      },
+      {
+        "title": "Document Management",
+        "concept": "Managing employee documents manually can lead to disorganization and security risks. This workflow helps ensure that documents are properly received, categorized, and stored in the correct location, making them easy to access and manage.",
+        "steps": [
+          "Receive document",
+          "Classify or validate",
+          "Store in system"
+        ],
+        "how_it_works": "Capture document → classify or verify → store in structured location",
+        "n8n_nodes": [
+          "Webhook or Email",
+          "Function or OpenAI",
+          "Drive or Storage",
+          "IF"
+        ],
+        "prompt": "Design an n8n workflow to manage employee documents. Identify how documents are received and how they should be categorized. Think about how they should be stored and how to ensure proper organization and access."
+      },
+      {
+        "title": "Leave Management",
+        "concept": "Handling leave requests manually can lead to delays and lack of visibility. This workflow automates the submission, validation, and approval process, ensuring that requests are handled efficiently and consistently.",
+        "steps": [
+          "Receive leave request",
+          "Validate request",
+          "Approve or reject",
+          "Notify employee"
+        ],
+        "how_it_works": "Request submitted → validate rules → approve or reject → notify outcome",
+        "n8n_nodes": [
+          "Webhook or Form",
+          "IF",
+          "Email or Slack",
+          "Sheets or HR System"
+        ],
+        "prompt": "Design an n8n workflow for managing leave requests. Identify how requests are submitted and what validation rules apply. Think about how approvals should be handled and how employees should be notified."
+      },
+      {
+        "title": "Payroll Prep",
+        "concept": "Preparing payroll involves gathering data from multiple sources and ensuring accuracy. This workflow automates data collection and validation, reducing errors and making payroll processing more efficient.",
+        "steps": [
+          "Collect payroll data",
+          "Validate inputs",
+          "Prepare output"
+        ],
+        "how_it_works": "Fetch data → validate → prepare structured payroll input",
+        "n8n_nodes": [
+          "Cron",
+          "Sheets or Database",
+          "Function",
+          "IF"
+        ],
+        "prompt": "Design an n8n workflow to prepare payroll data. Identify the sources of required data and how they can be accessed. Think about how to validate inputs and structure the final output for payroll processing."
+      },
+      {
+        "title": "Engagement Surveys",
+        "concept": "Understanding employee sentiment is important, but collecting and analyzing feedback manually is inefficient. This workflow automates the distribution of surveys and processes responses to extract insights, helping organizations stay aligned with employee needs.",
+        "steps": [
+          "Send survey",
+          "Collect responses",
+          "Analyze feedback",
+          "Store results"
+        ],
+        "how_it_works": "Send survey → collect responses → analyze sentiment → store insights",
+        "n8n_nodes": [
+          "Cron",
+          "Forms",
+          "OpenAI or Function",
+          "Sheets or Database"
+        ],
+        "prompt": "Design an n8n workflow for employee engagement surveys. Identify how surveys should be distributed and how responses will be collected. Think about how feedback should be analyzed and how insights should be stored or shared."
+      },
+      {
+        "title": "Performance Reviews",
+        "concept": "Performance reviews often require collecting feedback from multiple sources and consolidating it into a clear evaluation. This workflow helps streamline the process by automating data collection and organization, making reviews more consistent and efficient.",
+        "steps": [
+          "Trigger review cycle",
+          "Collect feedback",
+          "Compile results",
+          "Store or share output"
+        ],
+        "how_it_works": "Trigger cycle → gather inputs → compile feedback → generate output",
+        "n8n_nodes": [
+          "Cron or Trigger",
+          "Forms",
+          "Sheets or Database",
+          "Email or Slack"
+        ],
+        "prompt": "Design an n8n workflow for performance reviews. Identify how review cycles are triggered and how feedback should be collected. Think about how to consolidate inputs and how results should be shared."
+      },
+      {
+        "title": "Offboarding",
+        "concept": "Employee offboarding involves multiple steps such as revoking access, collecting assets, and notifying teams. Manual handling can lead to missed actions and security risks. This workflow ensures that all necessary steps are triggered automatically when an employee exits.",
+        "steps": [
+          "Detect exit event",
+          "Trigger offboarding tasks",
+          "Revoke access",
+          "Notify stakeholders"
+        ],
+        "how_it_works": "Exit detected → trigger tasks → revoke access → notify teams",
+        "n8n_nodes": [
+          "Trigger or Webhook",
+          "IF",
+          "Slack or Email",
+          "Internal Tools"
+        ],
+        "prompt": "Design an n8n workflow for employee offboarding. Identify what event signals an employee exit and what actions need to be taken. Think about how access should be revoked and how different teams should be notified."
+      }
+    ],
+    "Operations": [
+      {
+        "title": "Order Processing",
+        "concept": "Operational requests such as orders, service tickets, or internal requests often come from multiple sources and require structured handling. When processed manually, they can lead to delays, missed assignments, or inconsistent handling. This workflow ensures that every incoming request is captured, validated, and routed to the appropriate system or team, enabling faster and more reliable execution.",
+        "steps": [
+          "Capture incoming request",
+          "Validate or classify",
+          "Assign to system or team",
+          "Update status"
+        ],
+        "how_it_works": "Request received → validate or classify → assign → update system",
+        "n8n_nodes": [
+          "Webhook",
+          "IF",
+          "Function",
+          "Database or Task Tool"
+        ],
+        "prompt": "Design an n8n workflow to handle incoming operational requests or orders. Identify where requests originate and how they can be captured. Think about how to validate or classify them and how assignments should be handled. Define where the request should be stored and how status updates should be managed."
+      },
+      {
+        "title": "Task Assignment",
+        "concept": "Assigning tasks manually across teams can lead to inefficiencies and uneven workload distribution. This workflow helps automatically assign tasks based on predefined rules such as priority, type, or availability, ensuring that work is distributed efficiently and consistently.",
+        "steps": [
+          "Trigger task creation",
+          "Evaluate assignment rules",
+          "Assign owner",
+          "Notify assignee"
+        ],
+        "how_it_works": "Task triggered → evaluate rules → assign owner → notify",
+        "n8n_nodes": [
+          "Webhook or Trigger",
+          "Function",
+          "IF",
+          "Task Tool",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow to automatically assign tasks. Identify what triggers task creation and what criteria should be used for assignment. Think about how ownership should be determined and how notifications should be handled."
+      },
+      {
+        "title": "Inventory Monitoring",
+        "concept": "Tracking inventory manually can lead to stockouts or overstocking, both of which impact operations. This workflow continuously monitors inventory levels and triggers alerts or actions when thresholds are reached, ensuring better control and timely decisions.",
+        "steps": [
+          "Fetch inventory data",
+          "Check thresholds",
+          "Trigger alert or action"
+        ],
+        "how_it_works": "Fetch inventory → compare with thresholds → trigger alert or action",
+        "n8n_nodes": [
+          "Cron",
+          "Database or Sheets",
+          "IF",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow to monitor inventory levels. Identify where inventory data is stored and how often it should be checked. Define threshold conditions and what actions should be triggered when limits are reached."
+      },
+      {
+        "title": "Procurement",
+        "concept": "Procurement processes often involve multiple steps like request generation, vendor communication, and tracking responses. Managing this manually can slow down operations. This workflow helps streamline procurement by automating request handling and communication with vendors.",
+        "steps": [
+          "Trigger procurement request",
+          "Prepare request details",
+          "Send to vendor",
+          "Track response"
+        ],
+        "how_it_works": "Request triggered → prepare details → send to vendor → track response",
+        "n8n_nodes": [
+          "Webhook or Trigger",
+          "Function",
+          "Email",
+          "Sheets or Database"
+        ],
+        "prompt": "Design an n8n workflow for procurement requests. Identify how requests are initiated and what details are required. Think about how vendor communication should be handled and how responses should be tracked."
+      },
+      {
+        "title": "SLA Monitoring",
+        "concept": "Meeting service-level agreements (SLAs) is critical for operational reliability, but tracking them manually can lead to missed deadlines. This workflow continuously monitors timelines and triggers alerts or escalations when SLAs are at risk.",
+        "steps": [
+          "Track task timelines",
+          "Check SLA conditions",
+          "Trigger escalation"
+        ],
+        "how_it_works": "Monitor timelines → detect SLA breach → trigger alert or escalation",
+        "n8n_nodes": [
+          "Cron",
+          "Database or Task Tool",
+          "IF",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow to monitor SLAs. Identify how timelines can be tracked and what defines an SLA breach. Think about how escalations should be triggered and who should be notified."
+      },
+      {
+        "title": "Incident Management",
+        "concept": "Operational issues such as system failures or service disruptions need immediate attention. This workflow ensures that incidents are detected, logged, and communicated quickly, helping teams respond faster and maintain reliability.",
+        "steps": [
+          "Detect incident",
+          "Log details",
+          "Notify team",
+          "Track resolution"
+        ],
+        "how_it_works": "Incident detected → log details → notify team → track status",
+        "n8n_nodes": [
+          "Webhook or HTTP",
+          "Function",
+          "Slack or Email",
+          "Task Tool"
+        ],
+        "prompt": "Design an n8n workflow for incident management. Identify how incidents are detected and what information needs to be captured. Think about how alerts should be sent and how resolution should be tracked."
+      },
+      {
+        "title": "Ops Data Sync",
+        "concept": "Operational data often exists across multiple systems, leading to inconsistencies and manual reconciliation. This workflow ensures that data is synchronized across systems, maintaining accuracy and reducing manual effort.",
+        "steps": [
+          "Fetch data from source",
+          "Transform or map fields",
+          "Update destination system"
+        ],
+        "how_it_works": "Pull data → transform → push to another system",
+        "n8n_nodes": [
+          "Cron",
+          "HTTP Request",
+          "Function",
+          "Merge"
+        ],
+        "prompt": "Design an n8n workflow to sync data between operational systems. Identify the source and destination systems and how data can be accessed. Think about how fields should be mapped and how conflicts should be handled."
+      },
+      {
+        "title": "KPI Reporting",
+        "concept": "Operational performance metrics are often scattered across systems, making it difficult to get a clear picture. This workflow automates the collection and reporting of KPIs, ensuring that stakeholders have consistent and timely insights.",
+        "steps": [
+          "Collect performance data",
+          "Calculate metrics",
+          "Generate report",
+          "Share output"
+        ],
+        "how_it_works": "Collect data → calculate KPIs → format → share report",
+        "n8n_nodes": [
+          "Cron",
+          "HTTP Request",
+          "Function",
+          "Sheets or Email"
+        ],
+        "prompt": "Design an n8n workflow for KPI reporting. Identify the data sources and how metrics should be calculated. Think about how the report should be structured and how often it should be shared."
+      },
+      {
+        "title": "Document Handling",
+        "concept": "Operational documents such as invoices, reports, or internal files need to be organized and accessible. Manual handling can lead to misplacement or duplication. This workflow ensures that documents are properly processed, categorized, and stored.",
+        "steps": [
+          "Receive document",
+          "Process or categorize",
+          "Store in system"
+        ],
+        "how_it_works": "Capture document → process → store in structured location",
+        "n8n_nodes": [
+          "Webhook or Email",
+          "Function",
+          "Drive or Storage",
+          "IF"
+        ],
+        "prompt": "Design an n8n workflow to handle operational documents. Identify how documents are received and how they should be categorized. Think about how they should be stored and accessed."
+      },
+      {
+        "title": "Compliance Tracking",
+        "concept": "Ensuring compliance with internal policies or external regulations requires consistent monitoring and documentation. This workflow automates validation and logging of activities, helping maintain audit trails and reduce risk.",
+        "steps": [
+          "Monitor activities",
+          "Validate against rules",
+          "Log results",
+          "Trigger alerts if needed"
+        ],
+        "how_it_works": "Track activity → validate rules → log → alert if needed",
+        "n8n_nodes": [
+          "Cron",
+          "Function",
+          "IF",
+          "Database or Sheets"
+        ],
+        "prompt": "Design an n8n workflow for compliance tracking. Identify what activities need to be monitored and what rules define compliance. Think about how validation should be done and how results should be logged or escalated."
+      }
+    ],
+    "Business Decision Makers": [
+      {
+        "title": "Executive Dashboard",
+        "concept": "Business leaders rely on a consolidated view of key metrics to make informed decisions, but data is often scattered across multiple systems. This workflow brings together data from different sources into a single, unified view, ensuring that leadership always has access to up-to-date insights without manually pulling reports.",
+        "steps": [
+          "Collect data from sources",
+          "Aggregate metrics",
+          "Prepare output",
+          "Display or share"
+        ],
+        "how_it_works": "Fetch data → aggregate metrics → format output → display or share",
+        "n8n_nodes": [
+          "Cron",
+          "HTTP Request",
+          "Merge",
+          "Sheets or Dashboard Tool"
+        ],
+        "prompt": "Design an n8n workflow to build an executive dashboard. Identify the data sources and how to fetch metrics from each. Think about how the data should be aggregated and presented. Decide where the final output should be displayed or stored."
+      },
+      {
+        "title": "KPI Monitoring",
+        "concept": "Tracking key performance indicators across functions is critical for understanding business health, but constant manual monitoring is inefficient. This workflow continuously checks KPIs against defined targets and highlights any deviations, enabling proactive decision-making.",
+        "steps": [
+          "Fetch KPI data",
+          "Compare with targets",
+          "Detect deviations",
+          "Trigger alerts"
+        ],
+        "how_it_works": "Collect KPIs → compare with benchmarks → detect gaps → notify if needed",
+        "n8n_nodes": [
+          "Cron",
+          "HTTP Request or Sheets",
+          "IF",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow to monitor KPIs. Identify which metrics need to be tracked and where the data comes from. Define target values and how deviations should be detected. Decide how and when alerts should be triggered."
+      },
+      {
+        "title": "Risk Alerts",
+        "concept": "Business risks such as declining performance, delays, or anomalies often go unnoticed until they become serious. This workflow helps identify unusual patterns or threshold breaches early and alerts decision-makers so they can act quickly.",
+        "steps": [
+          "Monitor key signals",
+          "Detect anomalies or thresholds",
+          "Trigger alerts",
+          "Notify stakeholders"
+        ],
+        "how_it_works": "Track signals → detect anomalies → trigger alert → notify stakeholders",
+        "n8n_nodes": [
+          "Cron",
+          "IF",
+          "Function or OpenAI",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow to detect and alert on business risks. Identify what signals or metrics should be monitored and what conditions define a risk. Think about how anomalies should be detected and how alerts should be delivered."
+      },
+      {
+        "title": "Decision Support",
+        "concept": "Decision-making often requires synthesizing large amounts of data into actionable insights. This workflow helps transform raw data into summaries, trends, or recommendations, enabling faster and more informed decisions without manual analysis.",
+        "steps": [
+          "Collect relevant data",
+          "Analyze patterns",
+          "Generate insights",
+          "Deliver output"
+        ],
+        "how_it_works": "Gather data → analyze → generate insights → share recommendations",
+        "n8n_nodes": [
+          "HTTP Request",
+          "Function or OpenAI",
+          "Sheets or Email"
+        ],
+        "prompt": "Design an n8n workflow for decision support. Identify what data is needed for decision-making and how it can be accessed. Think about how insights should be generated and how the results should be presented to stakeholders."
+      },
+      {
+        "title": "Budget Tracking",
+        "concept": "Managing budgets requires continuous visibility into actual spending versus planned allocations. This workflow tracks expenses against budgets and highlights overspending or deviations, helping maintain financial control.",
+        "steps": [
+          "Collect expense data",
+          "Compare with budget",
+          "Detect variances",
+          "Trigger alerts"
+        ],
+        "how_it_works": "Fetch expenses → compare with budget → detect variance → notify if needed",
+        "n8n_nodes": [
+          "Cron",
+          "Sheets or Database",
+          "IF",
+          "Email or Slack"
+        ],
+        "prompt": "Design an n8n workflow to track budgets and spending. Identify where expense and budget data are stored. Define how comparisons should be made and what conditions should trigger alerts."
+      },
+      {
+        "title": "Approval Workflow",
+        "concept": "Approvals for budgets, hires, or purchases often involve multiple stakeholders and can become bottlenecks if handled manually. This workflow streamlines the approval process by routing requests, capturing decisions, and ensuring transparency.",
+        "steps": [
+          "Trigger approval request",
+          "Route to approver",
+          "Capture decision",
+          "Notify outcome"
+        ],
+        "how_it_works": "Request triggered → route to approver → capture decision → notify result",
+        "n8n_nodes": [
+          "Webhook",
+          "IF",
+          "Email or Slack",
+          "Database or Sheets"
+        ],
+        "prompt": "Design an n8n workflow for managing approvals. Identify what triggers a request and who needs to approve it. Think about how decisions should be captured and how outcomes should be communicated."
+      },
+      {
+        "title": "Goal Tracking",
+        "concept": "Tracking goals such as OKRs requires consistent updates and visibility into progress. This workflow ensures that progress is monitored and reported regularly, helping teams stay aligned with strategic objectives.",
+        "steps": [
+          "Collect progress data",
+          "Compare with targets",
+          "Update status",
+          "Report results"
+        ],
+        "how_it_works": "Fetch progress → compare with goals → update status → share report",
+        "n8n_nodes": [
+          "Cron",
+          "Sheets or Database",
+          "Function",
+          "Email or Slack"
+        ],
+        "prompt": "Design an n8n workflow to track goals or OKRs. Identify how progress data is collected and how it should be compared with targets. Think about how updates should be reported and shared."
+      },
+      {
+        "title": "Meeting Insights",
+        "concept": "Meetings often generate valuable discussions, but key decisions and action items can be lost if not captured properly. This workflow extracts insights and action points from meetings and ensures they are assigned and tracked.",
+        "steps": [
+          "Capture meeting data",
+          "Extract key points",
+          "Assign actions",
+          "Track follow-ups"
+        ],
+        "how_it_works": "Capture notes → extract insights → assign actions → track completion",
+        "n8n_nodes": [
+          "Webhook or Input",
+          "OpenAI",
+          "Task Tool",
+          "Slack or Email"
+        ],
+        "prompt": "Design an n8n workflow to capture and process meeting insights. Identify how meeting data is collected and how key points should be extracted. Think about how action items should be assigned and tracked."
+      },
+      {
+        "title": "Forecasting",
+        "concept": "Predicting future outcomes such as revenue or demand is essential for planning. This workflow uses historical data and simple logic to generate forecasts, helping decision-makers anticipate trends and make informed choices.",
+        "steps": [
+          "Collect historical data",
+          "Analyze trends",
+          "Generate forecast",
+          "Share output"
+        ],
+        "how_it_works": "Fetch historical data → analyze trends → generate forecast → deliver output",
+        "n8n_nodes": [
+          "Cron",
+          "Function",
+          "Sheets or Database"
+        ],
+        "prompt": "Design an n8n workflow for forecasting. Identify what historical data is needed and how it can be accessed. Think about how trends should be analyzed and how forecasts should be generated and shared."
+      },
+      {
+        "title": "Stakeholder Reports",
+        "concept": "Keeping stakeholders informed requires regular updates, but manual reporting can be time-consuming. This workflow automates the creation and distribution of reports, ensuring consistent communication and visibility.",
+        "steps": [
+          "Collect relevant data",
+          "Compile report",
+          "Format output",
+          "Send to stakeholders"
+        ],
+        "how_it_works": "Fetch data → compile report → format → send to stakeholders",
+        "n8n_nodes": [
+          "Cron",
+          "HTTP Request",
+          "Function",
+          "Email or Slack"
+        ],
+        "prompt": "Design an n8n workflow to generate and send stakeholder reports. Identify what data should be included and how it can be collected. Think about how the report should be structured and how it should be delivered."
+      }
+    ]
+  },
+  "design_patterns": [
+    {
+      "title": "Capture and Store",
+      "concept": "The simplest pattern where information is captured from a source and stored in a structured system. This is useful when data is scattered or being collected manually, and the goal is to centralize it reliably.",
+      "steps": [
+        "Capture incoming data",
+        "Clean or format basic fields",
+        "Store in a system"
+      ],
+      "how_it_works": "Input received → basic formatting → stored in database or tool",
+      "n8n_nodes": [
+        "Webhook or Form",
+        "Set",
+        "Database or Sheets"
+      ],
+      "prompt": "Design an n8n workflow that captures incoming data from a source and stores it in a structured system. Think about how the data is received, what minimal cleaning is needed, and where it should be stored."
+    },
+    {
+      "title": "Capture and Notify",
+      "concept": "This pattern focuses on making sure that important events are not missed. When something happens, it is captured and immediately communicated to the right person or team.",
+      "steps": [
+        "Capture event",
+        "Format message",
+        "Send notification"
+      ],
+      "how_it_works": "Event occurs → format message → notify relevant person",
+      "n8n_nodes": [
+        "Webhook or Trigger",
+        "Set",
+        "Slack or Email"
+      ],
+      "prompt": "Design an n8n workflow that captures an event and sends a notification. Identify what events should trigger the workflow and who needs to be informed."
+    },
+    {
+      "title": "Capture, Validate, Decide",
+      "concept": "Once data is captured, it often needs to be validated and evaluated before action is taken. This pattern introduces decision-making logic into workflows.",
+      "steps": [
+        "Capture input",
+        "Validate data",
+        "Apply decision logic",
+        "Route outcome"
+      ],
+      "how_it_works": "Input received → validate → apply conditions → route based on outcome",
+      "n8n_nodes": [
+        "Webhook",
+        "IF",
+        "Function",
+        "Multiple Outputs"
+      ],
+      "prompt": "Design an n8n workflow that captures input, validates it, and makes a decision based on defined conditions. Think about what rules determine the outcome and how each path should be handled."
+    },
+    {
+      "title": "Enrich and Update",
+      "concept": "Raw data is often incomplete. This pattern enhances data by adding context from other systems or processing it before updating a record.",
+      "steps": [
+        "Capture or fetch data",
+        "Enrich with additional context",
+        "Update system"
+      ],
+      "how_it_works": "Fetch data → enrich → update destination system",
+      "n8n_nodes": [
+        "Webhook or Cron",
+        "HTTP Request",
+        "Function",
+        "CRM or Database"
+      ],
+      "prompt": "Design an n8n workflow that enriches existing data with additional context before updating a system. Identify what data is needed and how enrichment should be performed."
+    },
+    {
+      "title": "Monitor and Alert",
+      "concept": "Instead of reacting to events, this pattern continuously monitors systems or data and triggers alerts when conditions are met.",
+      "steps": [
+        "Schedule monitoring",
+        "Check conditions",
+        "Trigger alert"
+      ],
+      "how_it_works": "Scheduled check → evaluate condition → alert if needed",
+      "n8n_nodes": [
+        "Cron",
+        "IF",
+        "HTTP Request or Sheets",
+        "Slack or Email"
+      ],
+      "prompt": "Design an n8n workflow that monitors a system or dataset and triggers alerts when certain conditions are met. Define what should be monitored and what thresholds trigger alerts."
+    },
+    {
+      "title": "Batch Processing Loop",
+      "concept": "Instead of handling one item at a time, this pattern processes multiple records in batches. It’s useful for periodic cleanup, updates, or analysis.",
+      "steps": [
+        "Fetch batch data",
+        "Process each item",
+        "Update results"
+      ],
+      "how_it_works": "Fetch list → loop through items → process → update system",
+      "n8n_nodes": [
+        "Cron",
+        "Split In Batches",
+        "Function",
+        "Database or CRM"
+      ],
+      "prompt": "Design an n8n workflow that processes data in batches. Identify how data is fetched, how each item should be processed, and how results should be stored."
+    },
+    {
+      "title": "Multi-Step Workflow Chain",
+      "concept": "Some processes involve multiple dependent steps. This pattern chains actions together so that each step triggers the next in sequence.",
+      "steps": [
+        "Trigger workflow",
+        "Execute step-by-step actions",
+        "Pass data between steps",
+        "Complete final action"
+      ],
+      "how_it_works": "Trigger → step sequence → pass data → final output",
+      "n8n_nodes": [
+        "Webhook",
+        "Function",
+        "IF",
+        "Multiple Integrations"
+      ],
+      "prompt": "Design an n8n workflow that executes a multi-step process. Identify each step, how they depend on each other, and how data flows between them."
+    },
+    {
+      "title": "Human-in-the-Loop Workflow",
+      "concept": "Automation is powerful, but some decisions require human judgment. This pattern introduces a pause for review before continuing.",
+      "steps": [
+        "Trigger workflow",
+        "Prepare output",
+        "Send for approval",
+        "Continue after decision"
+      ],
+      "how_it_works": "Trigger → prepare → send for review → continue based on approval",
+      "n8n_nodes": [
+        "Webhook",
+        "Set",
+        "Slack or Email",
+        "Wait",
+        "IF"
+      ],
+      "prompt": "Design an n8n workflow that includes a human approval step. Identify what needs review, how approval is captured, and what happens after approval or rejection."
+    },
+    {
+      "title": "Scheduled Insight Generator",
+      "concept": "This pattern focuses on generating recurring summaries or insights from data, helping teams stay informed without manual reporting.",
+      "steps": [
+        "Schedule workflow",
+        "Collect data",
+        "Generate insights",
+        "Deliver summary"
+      ],
+      "how_it_works": "Scheduled trigger → collect data → analyze → send summary",
+      "n8n_nodes": [
+        "Cron",
+        "HTTP Request or Sheets",
+        "Function or OpenAI",
+        "Email or Slack"
+      ],
+      "prompt": "Design an n8n workflow that generates periodic insights from data. Identify what data should be collected, how it should be analyzed, and how results should be shared."
+    },
+    {
+      "title": "Orchestrator (Router + Multiple Paths)",
+      "concept": "This is a more advanced pattern where a single workflow acts as a central orchestrator, routing different types of inputs into different processes based on intent or conditions.",
+      "steps": [
+        "Capture input",
+        "Determine intent or type",
+        "Route to different paths",
+        "Execute respective workflows"
+      ],
+      "how_it_works": "Input received → classify → route to appropriate workflow → execute action",
+      "n8n_nodes": [
+        "Webhook",
+        "Function or OpenAI",
+        "Switch",
+        "Multiple Integrations"
+      ],
+      "prompt": "Design an n8n workflow that acts as an orchestrator. It should take different types of inputs, determine intent or category, and route them to different workflows. Think about how routing decisions are made and how each path is handled."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+﻿{
+  "voice_preferences": {
+    "male": [
+      "Google UK English Male",
+      "Microsoft David",
+      "David",
+      "Male"
+    ],
+    "female": [
+      "Google US English",
+      "Microsoft Zira",
+      "Zira",
+      "Female"
+    ]
+  },
+  "hindi_voice_preferences": {
+    "male": [
+      "Google हिन्दी",
+      "Microsoft Heera",
+      "Hindi Male"
+    ],
+    "female": [
+      "Google हिन्दी",
+      "Microsoft Heera",
+      "Hindi Female"
+    ]
+  }
+}
